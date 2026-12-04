@@ -6,11 +6,14 @@ on:
   schedule:
     - cron: "17 6 * * 1" # Mondays: catches links that die between pushes
 
+permissions:
+  contents: read
+
 jobs:
   links:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Check README links and signature assets
         shell: python3 {0}
         run: |
